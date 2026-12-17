@@ -5,18 +5,30 @@ export default function Login()
             <div>
                 <label htmlFor="username">Login</label>
             </div>
+
+            {/* login form */}
             <div className="border border-white rounded-lg bg-gray-800">
                 <form method="POST" action="/login" className="
                 flex flex-col gap-4 p-8">
                     <div className="flex justify-center border-b border-white ">
-                        <input type="text" id="username" placeholder="Username" className="no-highlight-input" />
+                        <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        placeholder="email" 
+                        className="no-highlight-input" />
 
                     </div>
                     <div className="flex justify-center border-b border-white">
-                        <input type="password" id="password" placeholder="Password" className="no-highlight-input"   />
+                        <input 
+                        type="password" 
+                        id="password" 
+                        name="password" 
+                        placeholder="Password" 
+                        className="no-highlight-input"   />
                     </div>
-                    <div className="flex justify-center  border-white pt-4">
-                        <button type="submit">Login</button>
+                    <div className="flex justify-center border-white pt-4">
+                        <button type="submit" className="outlines p-2">Login</button>
                     </div>
                 </form>
                 </div>
