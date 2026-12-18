@@ -28,7 +28,15 @@ export default function Login()
                         className="no-highlight-input"   />
                     </div>
                     <div className="flex justify-center border-white pt-4">
-                        <button type="submit" className="outlines p-2">Login</button>
+                        <button type="submit" className="outlines p-2">Log in</button>
+                    </div>
+                    <div className="flex flex-row justify-between">
+                        <div>
+                            <p>Don't have account yet?</p>
+                            </div>
+                        <div className="w-20 justify-center">
+                            <a href="/register" className="outlines text-blue-500 outlines-menu p-2">Register</a>
+                        </div>
                     </div>
                 </form>
                 </div>
