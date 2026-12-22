@@ -7,5 +7,5 @@ use Illuminate\Database\Eloquent\Model;
 class Complain extends Model
 {
     //
-    
+    protected $fillable = ['name', 'complain'];
 }

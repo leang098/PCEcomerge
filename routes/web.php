@@ -13,3 +13,8 @@ Route::post('/register', [Controllers\AuthController::class, 'Register'])->name(
 Route::inertia('/about','about')->name('about');
 Route::post('/complain', [ComplainController::class, 'store'])
     ->name('complain.store');
+
+Route::post('/logout', [Controllers\AuthController::class, 'logout'])->name('logout');
+
+
+Route::get('/complain', [Controllers\AuthController::class, 'getComplain'])->name('getComplain');

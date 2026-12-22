@@ -1,9 +1,11 @@
 <?php
 
 namespace App\Http\Controllers;
+use App\Models\Complain;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Inertia\Inertia;
 class AuthController extends Controller
 {
     //handle login
@@ -20,6 +22,7 @@ class AuthController extends Controller
         $request->session()->regenerate();
         return redirect()->intended('/');
     }
+    //hanle registration
     public function Register(Request $request): RedirectResponse
     {
         $request->validate([
@@ -34,5 +37,19 @@ class AuthController extends Controller
         $user->save();
         Auth::login($user);
         return redirect()->intended('/');
+    }
+    //handle log out
+    public function logout(Request $request)
+    {
+        Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+        return redirect()->route('home');
+    }
+    //get complain data
+    public function getComplain()
+    {
+        return Inertia::render('complainTab', ['complains' => Complain::all()
+        ]);
     }
 }

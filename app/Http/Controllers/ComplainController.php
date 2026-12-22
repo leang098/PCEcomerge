@@ -15,7 +15,7 @@ class ComplainController extends Controller
             'complain' => ['required', 'string'],
         ]);
 
-        Complains::create($validated);
+        Complain::create($validated);
 
         return back()->with('success', 'Your complaint was submitted.');
     }
