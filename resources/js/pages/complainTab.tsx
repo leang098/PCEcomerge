@@ -1,5 +1,6 @@
 import complain from "@/routes/complain";
-
+import Header from '../../component/header';
+import Nav from '../../component/navbar';
 interface Complain {
     id: number;
     name: String;
@@ -15,6 +16,10 @@ interface Props {
 export default function ComplainTable({ complains }: Props) {
     return (
         <>
+        <div className='bg-amber-500'>
+                        <Header logo="/images/logo.jpg" logoName="Wallpaper" />
+                    </div>
+                    <Nav />
             {/* <div>
                 <ul>
                     {complains.map((item) =>

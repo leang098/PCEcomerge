@@ -4,6 +4,7 @@ export default function Navbar() {
     function handlelogout() {
         router.post('/logout');
     }
+    
     return (
         <>
         <div>

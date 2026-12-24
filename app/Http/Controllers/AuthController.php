@@ -11,7 +11,7 @@ class AuthController extends Controller
     //handle login
     public function Login(Request $request): RedirectResponse
     {
-        $credentials = $request->validate(['email' => ['required', 'email'], 'password' => ['required', 'string']]);
+        $credentials = $request->validate(['email' => ['required', 'email'], 'password' => ['required', 'string'], 'type' => ['Admin']]);
     
     if(!Auth::attempt($credentials))
         {
@@ -47,9 +47,11 @@ class AuthController extends Controller
         return redirect()->route('home');
     }
     //get complain data
-    public function getComplain()
-    {
+    public function getComplain(Request $request)
+    {   abort_unless($request->user()?->type === 'admin', 403);
         return Inertia::render('complainTab', ['complains' => Complain::all()
         ]);
     }
+    
+    
 }
